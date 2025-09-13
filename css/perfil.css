@@ -1,0 +1,236 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f9fafb;
+    color: #111;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.logo {
+    width: 150px;
+    height: auto;
+}
+
+.botao-adicionar, .botao-configuracoes {
+    padding: 0.6rem 1.2rem;
+    background-color: #00a5e6;
+    color: #fff;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 115, 172, 0.08);
+    transition: background 0.2s;
+}
+
+.botao-adicionar:hover, .botao-configuracoes:hover {
+    background-color: #0083b7;
+}
+
+.botao-sair {
+    padding: 0.6rem 1.2rem;
+    background-color: #00a5e6;
+    color: #fff;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+}
+
+.botao-sair:hover {
+    background-color: #0083b7;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.usuario-logado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.usuario-logado .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #6366f1;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.perfil-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.perfil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.perfil-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.perfil-info .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #6366f1;
+    color: white;
+    font-weight: 700;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfil-info h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #111;
+}
+
+.galeria {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.masonry {
+    column-count: 5;
+    column-gap: 1.2rem;
+    width: 100%;
+    max-width: 1600px;
+}
+
+.pin {
+    background: #fff;
+    margin-bottom: 1.2rem;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    overflow: hidden;
+    break-inside: avoid;
+    transition: box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.pin img {
+    width: 100%;
+    display: block;
+    border-radius: 18px 18px 0 0;
+    transition: transform 0.3s;
+}
+
+.pin:hover {
+    box-shadow: 0 8px 32px rgba(0, 79, 183, 0.18);
+}
+
+.pin:hover img {
+    transform: scale(1.04);
+}
+
+@media (max-width: 1400px) {
+    .masonry {
+        column-count: 4;
+    }
+}
+
+@media (max-width: 1024px) {
+    .masonry {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 1rem 0.5rem;
+        position: relative;
+    }
+    .header-right {
+        display: none;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+        align-items: stretch;
+        background: #fff;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        z-index: 1001;
+    }
+    .header-right.open {
+        display: flex;
+    }
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: #00a5e6;
+        cursor: pointer;
+        margin-left: auto;
+        margin-right: 0;
+    }
+    .botao-adicionar, .botao-configuracoes, .botao-sair {
+        width: 100%;
+        max-width: 300px;
+        font-size: 1.1rem;
+        margin: 0.5rem auto;
+        display: block;
+    }
+    .usuario-logado {
+        justify-content: center;
+        width: 100%;
+    }
+    .perfil-info .avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
+    }
+    .perfil-info h1 {
+        font-size: 1.5rem;
+    }
+}
